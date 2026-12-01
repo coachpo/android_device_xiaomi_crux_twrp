@@ -51,7 +51,7 @@ the user confirmed the TWRP interface. See
 | Haptics | AIDL-only client and service library-path fix RAM-booted on 2026-10-05; service/firmware/timed AW8697 effects verified, user confirmed vibration and smooth touch. See [HAPTICS.md](HAPTICS.md); the GitHub Release with this fix is now deployed and verified via menu item 3 |
 | Top inset | The deployed GitHub Release includes the 80px top strip / 1080×2260 content area. See [DISPLAY-INSET.md](DISPLAY-INSET.md) for layout scope |
 | Persistent menu slot | GitHub Release `twrp-crux-3.7.1_12-37242105687-1` deployed with authorization; full cache CRC32/SHA-256 and ordinary menu item 3 boot verified; other bytes preserved |
-| Data decryption | Stock-ABL route, standalone `recovery.img` from `c050214` (2026-12-01): PE13 file-based encryption with metadata encryption decrypted without a lock screen; Keymaster upgraded the keys only in TWRP's `/tmp` copy. With a PIN, decryption stalled because the gatekeeper HAL could not load its implementation from `vendor/lib64`. The implementation now sits in `vendor/lib64/hw`; PIN decryption has not been retested |
+| Data decryption | Stock-ABL route, standalone `recovery.img` booted from the `recovery` partition (2026-12-01): PE13 file-based encryption with metadata encryption decrypts without a lock screen and with a PIN (`9cf5c02`, image `0b237451…`). Keymaster upgrades the keys only in TWRP's `/tmp` copy; the ROM's key files stay unchanged. `c050214` stalled with a PIN because its gatekeeper HAL implementation sat in `vendor/lib64` instead of `vendor/lib64/hw` |
 
 ## Integration and remaining verification
 
