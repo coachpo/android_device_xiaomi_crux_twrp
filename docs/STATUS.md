@@ -51,7 +51,7 @@ the user confirmed the TWRP interface. See
 | Haptics | AIDL-only client and service library-path fix RAM-booted on 2026-10-05; service/firmware/timed AW8697 effects verified, user confirmed vibration and smooth touch. See [HAPTICS.md](HAPTICS.md); the GitHub Release with this fix is now deployed and verified via menu item 3 |
 | Top inset | The deployed GitHub Release includes the 80px top strip / 1080×2260 content area. See [DISPLAY-INSET.md](DISPLAY-INSET.md) for layout scope |
 | Persistent menu slot | GitHub Release `twrp-crux-3.7.1_12-37242105687-1` deployed with authorization; full cache CRC32/SHA-256 and ordinary menu item 3 boot verified; other bytes preserved |
-| Data decryption | Not validated; default-password attempt failed in recovery log. No formatting or data-wipe test performed |
+| Data decryption | Stock-ABL route, standalone `recovery.img` from `c050214` (2026-12-01): PE13 file-based encryption with metadata encryption decrypted without a lock screen; Keymaster upgraded the keys only in TWRP's `/tmp` copy. With a PIN, decryption stalled because the gatekeeper HAL could not load its implementation from `vendor/lib64`. The implementation now sits in `vendor/lib64/hw`; PIN decryption has not been retested |
 
 ## Integration and remaining verification
 
