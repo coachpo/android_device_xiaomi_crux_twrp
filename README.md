@@ -4,6 +4,8 @@ This repository builds standalone `recovery.img` for stock ABL and the
 official Crux partition table. Its Android v1 image contains the SM8150
 kernel/DTBs and its own Crux recovery overlay. The recovery trusts the AOSP
 testkey used for the Crux PE13 non-A/B OTA. PE's OTA does not overwrite TWRP.
+Installing PE with it is described in the
+[PE13 building and installing guide](https://github.com/coachpo/crux-pe13-distributed/blob/main/docs/guide.md).
 
 The starting points are [kernel integration](docs/KERNEL.md),
 [CI and release](docs/CI-RELEASE.md), [status](docs/STATUS.md) and
