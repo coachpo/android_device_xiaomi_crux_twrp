@@ -11,8 +11,9 @@
 #   - boot header v1, 4096-byte pages, separate DTBO partition
 #   - kernel built from source: kernel/xiaomi/crux (coachpo/kernel_xiaomi_crux
 #     thirteen, Linux 4.14.305 on the PE official Cepheus baseline)
-#   - all boot entries go through U-Boot; the TWRP FIT is loaded from the cache
-#     partition by the U-Boot boot menu (see docs/UBOOT.md)
+#   - one build serves two routes: stock ABL loads recovery.img from the
+#     recovery partition, and the U-Boot install chain derives its RAM TWRP
+#     from the FIT (see docs/UBOOT.md)
 #
 
 DEVICE_PATH := device/xiaomi/crux
@@ -99,6 +100,9 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += \
 
 BOARD_KERNEL_IMAGE_NAME := Image-dtb
 BOARD_KERNEL_SEPARATED_DTBO := true
+# Stock ABL takes the Crux overlay for a recovery boot only from the image's
+# own recovery DTBO, never from the dtbo partition.
+BOARD_INCLUDE_RECOVERY_DTBO := true
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_RAMDISK_OFFSET := 0x01000000
@@ -167,7 +171,9 @@ PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 
 # ---------------------------------------------------------------------------
-# AVB (build-time only: the device is unlocked and boots through U-Boot)
+# AVB: the device is unlocked. Stock ABL hands this footer's
+# com.android.build.boot.security_patch to Keymaster; it must not be lower
+# than the ROM's boot patch level.
 # ---------------------------------------------------------------------------
 BOARD_AVB_ENABLE := true
 BOARD_AVB_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
