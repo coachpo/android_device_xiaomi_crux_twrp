@@ -5,8 +5,7 @@ The current build follows TeamWin's recommended Android 12.1 minimal manifest,
 These are documented in the [official compiling FAQ](https://twrp.me/faq/howtocompiletwrp.html)
 and its [linked minimal-manifest instructions](https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp/tree/twrp-12.1).
 Crux has a separate recovery partition; the source build therefore produces
-an Android recovery image. This project also packages a FIT for its verified
-U-Boot chainload route.
+an Android recovery image. This project stages the stock-ABL `recovery.img`.
 
 Practices used in this repository:
 
@@ -39,6 +38,4 @@ No storage-changing tests or TeamWin contact are performed by this CI task.
 
 The current repository contains scripts/docs above the device leaf. For an
 official tree handoff, prepare the flat `device/xiaomi/crux` tree plus matching
-kernel/compiler dependencies and the board DT correction; confirm the U-Boot
-boot route and supported installation path with TeamWin. That is a separate
-submission step after functional validation, not an automatic Release hook.
+kernel/compiler dependencies and verify the standalone recovery DTBO on stock ABL.

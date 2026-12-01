@@ -49,6 +49,10 @@ jobs:
           if [ "$EVENT_NAME" = push ]; then
             tag="$REF_NAME"
           fi
+          case "$tag" in
+            twrp-crux-?*) ;;
+            *) echo "Use a twrp-crux-* release tag." >&2; exit 1 ;;
+          esac
           git check-ref-format "refs/tags/$tag"
           existing_ref="$(git ls-remote --tags origin "refs/tags/$tag")"
           if [ -n "$existing_ref" ]; then
@@ -74,7 +78,7 @@ jobs:
           sudo apt-get install -y bc bison build-essential curl flex gperf \
             git lib32ncurses-dev lib32z1-dev libelf-dev liblz4-tool libncurses5 \
             libssl-dev libxml2-utils lzop python3 rsync unzip zip \
-            device-tree-compiler u-boot-tools
+            device-tree-compiler
           mkdir -p "$RUNNER_TEMP/bin"
           curl --fail --location --retry 3 \
             https://storage.googleapis.com/git-repo-downloads/repo \
@@ -96,26 +100,22 @@ jobs:
       - name: Build recovery from source
         run: scripts/build-twrp.sh "$TWRP_TREE"
 
-      - name: Package and verify release assets
-        run: |
-          tag_args=()
-          if [ -n "${RELEASE_TAG:-}" ]; then tag_args=(--release-tag "$RELEASE_TAG"); fi
-          scripts/package-release.py --tree "$TWRP_TREE" --out dist "${tag_args[@]}"
-          (cd dist && sha256sum --check SHA256SUMS)
+      - name: Package and verify recovery.img
+        run: scripts/package-release.py --tree "$TWRP_TREE" --out dist | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload release assets as workflow artifact
+      - name: Upload recovery.img as workflow artifact
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: twrp-crux-${{ github.run_id }}
-          path: dist/
+          path: dist/recovery.img
           if-no-files-found: error
           compression-level: 0
 
-      - name: Sign build provenance for release assets
+      - name: Attest recovery.img
         if: github.event_name == 'push' || inputs.release_tag != ''
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
-          subject-path: dist/*
+          subject-path: dist/recovery.img
 
       - name: Publish GitHub Release
         if: github.event_name == 'push' || inputs.release_tag != ''
@@ -124,7 +124,7 @@ jobs:
         run: |
           gh release create "$RELEASE_TAG" --draft --target "$GITHUB_SHA" \
             --title "TWRP 3.7.1_12 for crux ($RELEASE_TAG)" \
-            --notes-file dist/RELEASE-NOTES.md
-          gh release upload "$RELEASE_TAG" dist/*
+            --notes "Standalone recovery.img for Xiaomi Mi 9 Pro 5G (crux) with stock ABL and the official partition table. SHA-256: $(sha256sum dist/recovery.img | cut -d' ' -f1)"
+          gh release upload "$RELEASE_TAG" dist/recovery.img
           gh release edit "$RELEASE_TAG" --draft=false
           gh release view "$RELEASE_TAG" --json url --jq .url >> "$GITHUB_STEP_SUMMARY"

@@ -32,17 +32,12 @@ Bump the pin together with the PE lock. `TWRP_USE_EXISTING_CHECKOUTS=1` leaves
 an independent kernel checkout and a separate Prelude checkout untouched
 and still checks their pins. Fetch the kernel with `--no-tags`: a reachable
 tag can change the kernel version, and a linked worktree shares the main
-checkout's tags. The retained Release's
-TWRP Image was built at `e45a24f31ee0`
-(`Linux version 4.14.305-Crux-PE-ge45a24f31ee0`).
+checkout's tags.
 
 It is the official PE Cepheus source
 (`PixelExperience-Devices/kernel_xiaomi_cepheus` `f4048f154b51`, branch
 `thirteen`, Linux 4.14.305) plus the Crux migration and early-boot memory-limit fixes. The USB1 extcon
-board correction is now committed in the maintained kernel source. The
-previously verified Image and DT-only repair are recorded in
-[`BUILD-RESULTS-2026-10-04-DT.md`](BUILD-RESULTS-2026-10-04-DT.md). No offline bundle is kept;
-the published `thirteen` branch is the source.
+board correction is now committed in the maintained kernel source. The published `thirteen` branch is the source.
 
 ## Toolchain
 
@@ -85,8 +80,7 @@ explicitly because the Cepheus `vdso32/Makefile` only falls back to `$(LD)`
 when the make variable `LLVM` is set, and otherwise expects a host `ld` that
 the build environment does not have.
 
-The comparable local and CI builds both build the kernel from source. Use
-the separate RAM UI recipe for kernel-only diagnostics.
+Both local and CI builds compile the same pinned kernel from source.
 
 ## Optional TWRP kernel fragment
 
@@ -95,7 +89,7 @@ options are absent and are **optional** for the first bring-up:
 
 | Option | Effect | Why it may be wanted |
 |---|---|---|
-| `CONFIG_SERIAL_MSM_GENI_CONSOLE=y` | kernel console on `ttyMSM0` | kernel UART console logs (CDC-ACM is a separate U-Boot console) |
+| `CONFIG_SERIAL_MSM_GENI_CONSOLE=y` | kernel console on `ttyMSM0` | kernel UART console logs |
 | `CONFIG_DRM_FBDEV_EMULATION=y` | `/dev/fb0` | fallback if the TWRP DRM path misbehaves |
 
 (`CONFIG_PSTORE*` is already enabled in the Cepheus `crux_defconfig`.)
@@ -104,9 +98,7 @@ To add them, place a fragment in the kernel repository at
 `arch/arm64/configs/crux_twrp_defconfig` and set
 `TARGET_KERNEL_ADDITIONAL_CONFIG := crux_twrp_defconfig`. This is deliberately
 not enabled yet: it modifies the shared PE13 kernel repository and the missing
-options do not block recovery. The verified Image was built at `e45a24f31ee0`; the Crux source DT now
-has the committed board correction disabling the unused USB1 GPIO extcon; the Crux hung-task/softlockup diagnostics that used to
-be uncommitted on the old tree are part of the migration commits here.
+options do not block recovery. The Crux DT disables the unused USB1 GPIO extcon.
 
 ## Verified kernel capabilities for TWRP
 
@@ -120,7 +112,7 @@ From the built Cepheus-baseline kernel configuration (`crux_defconfig`):
 - `CONFIG_USB_DWC3=y`, `CONFIG_USB_CONFIGFS_F_FS=y`, `CONFIG_USB_CONFIGFS_F_MTP=y`, `CONFIG_USB_STORAGE=y`
 - `CONFIG_DRM_MSM=y`, `CONFIG_DRM_KMS_HELPER=y`, `CONFIG_DRM_MSM_DSI_STAGING=y`, `CONFIG_QCOM_KGSL=y`
 - `CONFIG_INPUT_EVDEV=y`, `CONFIG_TOUCHSCREEN_ST_FTS_V521=y`, `CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE=y`
-- `CONFIG_FW_LOADER=y`, `CONFIG_RD_GZIP=y` (the FIT ramdisk is gzip; `RD_LZMA`/`RD_ZSTD` are not set in this baseline)
+- `CONFIG_FW_LOADER=y`, `CONFIG_RD_GZIP=y` (the recovery ramdisk is gzip; `RD_LZMA`/`RD_ZSTD` are not set in this baseline)
 - Security: `CONFIG_SECURITY_SELINUX=y`
 - `CONFIG_PSTORE=y`, `CONFIG_PSTORE_CONSOLE=y`, `CONFIG_PSTORE_PMSG=y`, `CONFIG_PSTORE_RAM=y` (crash logs; already in the official Cepheus config `c872241570f6`)
 
