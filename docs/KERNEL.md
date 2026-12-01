@@ -14,19 +14,22 @@ The kernel is **not** stored in this repository. TWRP's inline kernel build
 | `BOARD_KERNEL_IMAGE_NAME` | `Image-dtb` |
 | `BOARD_KERNEL_SEPARATED_DTBO` | `true` |
 
-The manifest pins the kernel at the commit the PE13 source lock pins
-(`coachpo/crux-pe13-distributed` `config/cloud-source-manifest.json`), so TWRP
-and PE build the same kernel source. `scripts/kernel-pin.py` prints it, and
+The manifest pins one kernel commit. `scripts/kernel-pin.py` prints it, and
 `scripts/build-twrp.sh` refuses another checkout or tracked changes:
 
 ```xml
 <project name="coachpo/kernel_xiaomi_crux" path="kernel/xiaomi/crux"
          remote="crux-github"
-         revision="2900b2cc1af5517a25c71cc8851c5f893754fea3" upstream="refs/heads/thirteen"
+         revision="27e3d4ed5f49ecccc0964073145fec1dc45c4af9" upstream="refs/heads/stock-abl-route"
          groups="notdefault,crux-extra" />
 ```
 
-Bump it together with the PE lock. `TWRP_USE_EXISTING_CHECKOUTS=1` leaves
+On this branch the pin is ahead of the PE13 source lock
+(`coachpo/crux-pe13-distributed` `config/cloud-source-manifest.json`, still
+`2900b2cc1af5`): the kernel's `stock-abl-route` branch adds
+`qcom,force-warm-reboot` to the crux overlay, so a normal reboot from the
+standalone Recovery is a warm reset and keeps the ramoops rings. Otherwise TWRP
+and PE build the same kernel source; bump the pin together with the PE lock. `TWRP_USE_EXISTING_CHECKOUTS=1` leaves
 an independent kernel checkout and a separate Prelude checkout untouched
 and still checks their pins. Fetch the kernel with `--no-tags`: a reachable
 tag can change the kernel version, and a linked worktree shares the main

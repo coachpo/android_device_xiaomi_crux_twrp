@@ -273,11 +273,13 @@
   <project name="platform/tools/metalava" path="tools/metalava" revision="331ea44e89d47088ce6d194327a36ff28c295e94" upstream="refs/tags/android-12.1.0_r4" dest-branch="refs/tags/android-12.1.0_r4" groups="pdk,tools"/>
   <project name="tools/platform-compat" revision="f2b050c5a844c9621113d573f06b85c692349a87" upstream="refs/tags/android-12.1.0_r4" dest-branch="refs/tags/android-12.1.0_r4" groups="pdk,pdk-cw-fs,pdk-fs"/>
 
-  <!-- Keep the kernel SHA in step with the PE13 source lock. -->
+  <!-- Keep the kernel SHA in step with the PE13 source lock. On stock-abl-route
+       it is ahead: the kernel branch of that name adds qcom,force-warm-reboot
+       to the crux overlay on top of the lock's 2900b2cc. -->
   <remote name="crux-github" fetch="https://github.com/"/>
   <remote name="crux-gitlab" fetch="https://gitlab.com/"/>
   <project name="coachpo/kernel_xiaomi_crux" path="kernel/xiaomi/crux" remote="crux-github"
-           revision="2900b2cc1af5517a25c71cc8851c5f893754fea3" upstream="refs/heads/thirteen"
+           revision="27e3d4ed5f49ecccc0964073145fec1dc45c4af9" upstream="refs/heads/stock-abl-route"
            groups="notdefault,crux-extra"/>
   <project name="jjpprrrr/prelude-clang" path="prebuilts/clang/host/linux-x86/clang-prelude"
            remote="crux-gitlab" revision="ac8fce34dc0f6918672100d7a6e867a66b8afa8f"
