@@ -193,6 +193,8 @@ TW_INCLUDE_CRYPTO_FBE := true
 TW_INCLUDE_FBE_METADATA_DECRYPT := true
 BOARD_USES_QCOM_FBE_DECRYPTION := true
 TW_USE_FSCRYPT_POLICY := 2
+# Format Data must drop a metadata-encryption device left by a locked user.
+TARGET_RECOVERY_TWRP_LIB := libcrux_twrp_partition
 
 # ---------------------------------------------------------------------------
 # TWRP configuration
