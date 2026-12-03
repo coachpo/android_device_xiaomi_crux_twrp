@@ -6,5 +6,5 @@ Repository: https://github.com/coachpo/android_device_xiaomi_crux_twrp
 Kernel: https://github.com/coachpo/kernel_xiaomi_crux/tree/thirteen
 
 TWRP upstream: Team Win Recovery Project (https://twrp.me)
-Kernel baseline: PixelExperience official Cepheus 4.14.305, adapted for crux
+Kernel baseline: PixelExperience official Cepheus kernel at Linux 4.14.357, adapted for crux
 Stock vendor component credits and licenses: see the repository NOTICE

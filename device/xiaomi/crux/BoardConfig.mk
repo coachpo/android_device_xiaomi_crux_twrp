@@ -10,7 +10,7 @@
 #   - non-A/B, static system/vendor partitions, separate recovery partition
 #   - boot header v1, 4096-byte pages, separate DTBO partition
 #   - kernel built from source: kernel/xiaomi/crux (coachpo/kernel_xiaomi_crux
-#     thirteen, Linux 4.14.305 on the PE official Cepheus baseline)
+#     thirteen, Linux 4.14.357 on the PE official Cepheus baseline)
 #   - one build serves two routes: stock ABL loads recovery.img from the
 #     recovery partition, and the U-Boot install chain derives its RAM TWRP
 #     from the FIT (see docs/UBOOT.md)
@@ -67,7 +67,7 @@ TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/xiaomi/crux
 TARGET_KERNEL_CONFIG := crux_defconfig
 TARGET_KERNEL_CLANG_COMPILE := true
-# The Cepheus 4.14.305 baseline is built with the PE13 "Prelude" clang 16.0.2
+# The Cepheus-based 4.14.357 kernel is built with the PE13 "Prelude" clang 16.0.2
 # in LLVM mode (LLVM=1 + LLVM_IAS=1), matching the PE13 build. The twrp-12.1
 # default clang-r416183b1 (12.0.7) predates the baseline, so point the kernel
 # build at a Prelude copy inside the tree

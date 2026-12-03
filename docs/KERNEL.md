@@ -22,7 +22,7 @@ and PE build the same kernel source. `scripts/kernel-pin.py` prints it, and
 ```xml
 <project name="coachpo/kernel_xiaomi_crux" path="kernel/xiaomi/crux"
          remote="crux-github"
-         revision="27e3d4ed5f49ecccc0964073145fec1dc45c4af9" upstream="refs/heads/thirteen"
+         revision="b96b1be2d81bf37f6eb3834c95bcf802f638dfd8" upstream="refs/heads/thirteen"
          groups="notdefault,crux-extra" />
 ```
 
@@ -36,7 +36,8 @@ checkout's tags.
 
 It is the official PE Cepheus source
 (`PixelExperience-Devices/kernel_xiaomi_cepheus` `f4048f154b51`, branch
-`thirteen`, Linux 4.14.305) plus the Crux migration and early-boot memory-limit fixes. The USB1 extcon
+`thirteen`), brought to Linux 4.14.357 through ACK `android-4.14-stable` and
+OpenELA `linux-4.14.y`, plus the Crux migration and early-boot memory-limit fixes. The USB1 extcon
 board correction is now committed in the maintained kernel source. The published `thirteen` branch is the source.
 
 ## Toolchain
